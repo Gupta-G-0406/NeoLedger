@@ -19,9 +19,14 @@ connectDB();
 /**
  * - Use Routes
  */
-
 app.get("/", (req, res) => {
-  res.send("Ledger Service is up and running");
+  res.status(200).json({
+    service: "NeoLedger API",
+    description: "Ledger Based Banking Transaction System 🚀",
+    version: "1.0.0",
+    status: "running",
+    timestamp: new Date().toISOString(),
+  });
 });
 
 app.use("/api/auth", authRouter);
